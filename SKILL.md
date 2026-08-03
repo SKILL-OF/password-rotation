@@ -25,6 +25,13 @@ Pre-enroll a numbered queue of future credentials at setup time with human parti
 
 ### Reactive Rotation (On-demand, Incident Response)
 
+**STATUS: designed, not implemented.** `generate-and-rotate.sh`, the
+`active-credentials/` vault path, and the `CREDENTIAL_STORAGE`/
+`GITHUB_SECRETS_REPO` env vars described below do not exist yet — this
+section documents the intended design, not available tooling. An agent
+handling a real incident should not expect these to work; implement them
+first, or use Proactive Rotation's existing working scripts instead.
+
 Generate a NEW credential at rotation time (e.g., leak detected at 2am, can't wait for pre-enrolled slot). Change the credential on the platform, store it securely in vault/secrets, and notify the human. No pre-enrollment needed; credentials are generated and stored atomically.
 
 **Use when**: incident response (credential leaked, immediate rotation needed) or bootstrapping before queue is enrolled.
