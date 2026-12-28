@@ -85,7 +85,7 @@ CURRENT_PATTERN=$(age -d -i "$AGE_KEY" "$ACTIVE_PATTERN_VAULT" 2>/dev/null) || {
 }
 DECK_CODE="${NEW_CARD_ID%.*}"
 EMOJI_PART="${CURRENT_PATTERN#/}"
-while [[ "$EMOJI_PART" == */* && "${EMOJI_PART%%/*}" =~ ^[A-Z][A-Z0-9]+$ ]]; do
+while [[ "$EMOJI_PART" == */* && "${EMOJI_PART%%/*}" =~ ^[A-Z][A-Z0-9]+(\.[0-9]+)?$ ]]; do
   EMOJI_PART="${EMOJI_PART#*/}"
 done
 NEW_PATTERN="${DECK_CODE}/${EMOJI_PART}"
