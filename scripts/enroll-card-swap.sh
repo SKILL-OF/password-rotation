@@ -84,12 +84,10 @@ CURRENT_PATTERN=$(age -d -i "$AGE_KEY" "$ACTIVE_PATTERN_VAULT" 2>/dev/null) || {
   echo "error: failed to decrypt active pattern vault" >&2; exit 1
 }
 DECK_CODE="${NEW_CARD_ID%.*}"
-EMOJI_PART="${CURRENT_PATTERN#*/}"          # strip everything up to and including first /
-NEW_PATTERN="${DECK_CODE}/${NEW_CARD_ID#*.}/${EMOJI_PART}"
-# Normalize: if emoji part already starts with the new deck prefix, don't double-add
-# Pattern stored as: P2E/299/🟨/🔵/... → but card-key-derivation expects P2E.299/🟨/🔵/...
-# Actually store as card-key-derivation expects: DECK_CODE + "/" + emoji sequence
-# Let card-key-derivation assemble-password.sh handle card number via CARD_ID env
+EMOJI_PART="${CURRENT_PATTERN#/}"
+while [[ "$EMOJI_PART" == */* && "${EMOJI_PART%%/*}" =~ ^[A-Z][A-Z0-9]+(\.[0-9]+)?$ ]]; do
+  EMOJI_PART="${EMOJI_PART#*/}"
+done
 NEW_PATTERN="${DECK_CODE}/${EMOJI_PART}"
 
 # Encrypt new pattern as next queue slot
